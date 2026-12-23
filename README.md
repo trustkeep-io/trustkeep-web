@@ -12,8 +12,9 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Run `pnpm check` and `pnpm build` before publishing. Use `pnpm preview` to
-inspect the production build locally.
+Run `pnpm verify` before publishing. It runs Astro's type checks, ESLint and
+`pnpm test`, which builds the site and checks the generated pages. Use
+`pnpm preview` to inspect the result locally.
 
 ## Content
 
@@ -23,7 +24,7 @@ inspect the production build locally.
 - Set the contact email and app link in [src/site.ts](src/site.ts).
 - Edit the homepage in [src/pages/index.astro](src/pages/index.astro).
   The shield and app icon come from the TrustKeep app's public brand folder.
-  The site serves its own fonts and includes no client scripts.
+  The site serves its own fonts. The Astro build includes no client scripts.
 
 ## Before publishing
 
@@ -36,7 +37,7 @@ data use rules. Update the statement and date after review.
 ## Netlify
 
 Connect this directory as the site root. [netlify.toml](netlify.toml) sets
-the build command to `pnpm build` and publishes only `dist/`. No environment
+the build command to `pnpm verify` and publishes only `dist/`. No environment
 variables are required. Set `PUBLIC_SITE_URL` to the public origin if it
 differs from `https://trustkeep.io`. The sitemap and canonical links use it.
 

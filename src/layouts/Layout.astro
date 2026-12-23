@@ -1,7 +1,7 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
 import Logo from '../components/Logo.astro';
-import { contact, login } from '../site';
+import { contact, login, themeColour } from '../site';
 import '@fontsource-variable/public-sans';
 import '@fontsource-variable/bricolage-grotesque';
 import '../styles/global.css';
@@ -20,13 +20,13 @@ const links = [
 ];
 ---
 <!doctype html>
-<html lang="en-AU">
+<html lang="en-AU" style={{ '--theme-colour': themeColour }}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#111a2b" />
+    <meta name="theme-color" content={themeColour} />
     {(preview || noindex) && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/brand/trustkeep-mark.svg" type="image/svg+xml" />

@@ -4,12 +4,17 @@
   "type": "module",
   "version": "0.1.0",
   "packageManager": "pnpm@10.24.0",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "lint": "eslint . --max-warnings 0",
+    "test": "pnpm build && node --test",
+    "verify": "pnpm check && pnpm lint && pnpm test"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
@@ -22,9 +27,17 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
-    "typescript": "^5.9.3"
+    "@eslint/js": "^10.0.1",
+    "@typescript-eslint/parser": "^8.77.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^1.7.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild", "sharp"]
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
   }
 }

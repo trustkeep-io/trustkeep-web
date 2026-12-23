@@ -3,15 +3,17 @@
 @theme {
   --font-sans: "Public Sans Variable", system-ui, sans-serif;
   --font-display: "Bricolage Grotesque Variable", var(--font-sans);
-  --color-storm: #111a2b;
+  --color-storm: var(--theme-colour);
   --color-ink: #141c2b;
   --color-slate-copy: #4a5870;
   --color-rule: #dfe3eb;
   --color-mist: #9fb0c8;
+  --color-mist-light: #c8d4e6;
   --color-ice: #8ae1fc;
   --color-ice-light: #e8f9fe;
   --color-ocean: #0b6e99;
   --color-citrus: #ffd23f;
+  --color-citrus-light: #ffe17e;
 }
 
 body { color: var(--color-ink); }
@@ -28,8 +30,8 @@ h1, h2 { font-family: var(--font-display); font-weight: 650; letter-spacing: -.0
   padding: .9rem 1.35rem;
   font-weight: 650;
 }
-.button:hover { background: #ffe17e; }
-.skip { position: absolute; top: -10rem; z-index: 1; background: white; padding: .75rem; }
+.button:hover { background: var(--color-citrus-light); }
+.skip { position: absolute; top: -10rem; z-index: 1; background: var(--color-white); padding: .75rem; }
 .skip:focus { top: 1rem; left: 1rem; }
 :focus-visible { outline: 3px solid var(--color-ocean); outline-offset: 4px; }
 :is(header, footer, .hero) :focus-visible { outline-color: var(--color-ice); }

@@ -74,7 +74,6 @@
 
   <ellipse cx="360" cy="288" rx="351" ry="278" fill="url(#halo)"/>
   <path fill="url(#grid)" mask="url(#floor)" d="M0 0h720v600H0z"/>
-  <!-- Signal paths below the stack -->
   <g stroke="#4ba9ec" stroke-width="1.4" stroke-linejoin="round">
     <path d="m238 360-88-44v-48l-78-39M255 417l-108 54H85l-56 28M228 428l-91 45M477 342l92-46v-48l93-46M469 444l92 46h61l62 31" opacity=".6"/>
     <path d="M215 373 105 318H41M271 465l-74 37v35l-52 26M477 375l106-53h64l51-26M497 418l86 43h74" stroke="#71d9fc"/>
