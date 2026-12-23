@@ -1,0 +1,115 @@
+---
+import { ArrowDown, ArrowRight, ClipboardCheck, Workflow, FileCheckCorner } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import keep from '../assets/keep.svg';
+import { contact } from '../site';
+
+const features = [
+  {
+    icon: ClipboardCheck,
+    title: 'Manage your controls',
+    body: 'Assign an owner to each ISO 27001 control and link the policies and evidence that show how it works.',
+  },
+  {
+    icon: Workflow,
+    title: 'Automate your checks',
+    body: 'Connect tools like GitHub, AWS and Google Workspace. TrustKeep checks their settings and flags gaps.',
+  },
+  {
+    icon: FileCheckCorner,
+    title: 'Share your evidence',
+    body: 'Give auditors access to the evidence they need and publish selected documents in your customer trust centre.',
+  },
+];
+---
+<Layout
+  title="TrustKeep | ISO 27001 for small teams"
+  description="Manage ISO 27001 controls, run automated checks and share audit evidence with TrustKeep. Built for small teams."
+>
+  <section class="hero bg-storm text-white relative overflow-hidden" aria-labelledby="intro">
+    <div class="wrap relative grid items-center">
+      <div class="copy">
+        <p class="eyebrow flex items-center gap-3 text-ice text-xs sm:text-sm font-semibold uppercase tracking-[.14em]">
+          ISO 27001 for small teams
+        </p>
+        <h1 id="intro">Prove your<br />security works,<br /><span class="text-citrus">all year round.</span></h1>
+        <p class="summary">
+          TrustKeep brings your controls, evidence and audits together, with automated checks on the tools you already use.
+        </p>
+        <div class="actions flex flex-wrap items-center gap-x-7 gap-y-4 mt-8 font-semibold">
+          <a class="button" href={`mailto:${contact}`}>Get in touch <ArrowRight size={19} aria-hidden="true" /></a>
+          <a class="flex items-center gap-2 py-3 hover:text-citrus" href="#how-it-works">
+            How it works <ArrowDown size={17} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+      <img src={keep.src} width="720" height="600" class="illustration" fetchpriority="high" alt="" />
+    </div>
+  </section>
+  <section id="how-it-works" class="wrap" aria-labelledby="features">
+    <h2 id="features" class="sr-only">How TrustKeep works</h2>
+    <ul class="features grid md:grid-cols-3">
+      {features.map(({ icon: Icon, title, body }) => (
+        <li>
+          <div class="bg-ice-light text-ocean rounded-xl size-13 grid place-items-center">
+            <Icon size={28} stroke-width={1.8} aria-hidden="true" />
+          </div>
+          <h3 class="font-display text-2xl leading-tight tracking-tight font-semibold mt-5 mb-2.5">{title}</h3>
+          <p class="text-slate-copy leading-relaxed">{body}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    background-image: radial-gradient(ellipse 53% 100% at 76% 47%, #0b6e9938, transparent 80%);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, #8ae1fc38 1px, transparent 1.3px) center / 24px 24px;
+    mask-image: radial-gradient(ellipse 51% 83% at 78% 43%, black 15%, transparent);
+  }
+  .hero .wrap { grid-template-columns: 49% 51%; padding-block: clamp(4rem, 6vw, 5.5rem); }
+  .eyebrow::before { content: ''; width: 2rem; height: 2px; background: currentColor; }
+  h1 {
+    font-size: min(5.65vw, 4.75rem);
+    letter-spacing: -.045em;
+    line-height: 1.02;
+    margin-block: 1.35rem;
+  }
+  .summary {
+    max-width: 30rem;
+    font-size: clamp(1.05rem, 1.48vw, 1.25rem);
+    line-height: 1.55;
+    color: #c8d4e6;
+    text-wrap: pretty;
+  }
+  .illustration { width: 111%; max-width: none; margin-left: -3%; }
+  .features { padding-block: clamp(3rem, 5vw, 4.5rem); }
+  li + li { border-left: 1px solid var(--color-rule); padding-left: clamp(1.5rem, 4vw, 3.5rem); }
+  li:not(:last-child) { padding-right: clamp(1.5rem, 3.5vw, 3rem); }
+  @media (max-width: 52rem) {
+    .hero .wrap { grid-template-columns: 1fr; padding-block: 3.5rem 1.5rem; }
+    .hero::before { mask-image: linear-gradient(transparent 30%, black 78%, transparent); }
+    .hero { background-image: radial-gradient(ellipse 80% 55% at 50% 80%, #0b6e9938, transparent); }
+    .copy { text-align: center; }
+    .eyebrow, .actions { justify-content: center; }
+    .eyebrow::before { display: none; }
+    h1 { font-size: min(11.3vw, 4.125rem); }
+    .summary { margin-inline: auto; }
+    .illustration { width: min(108%, 32rem); justify-self: center; margin: 1.5rem 0 0; }
+  }
+  @media (max-width: 48rem) {
+    .features { grid-template-columns: 1fr; max-width: 30rem; }
+    .features li { padding-inline: 0; }
+    li + li { border-left: 0; border-top: 1px solid var(--color-rule); padding-top: 2rem; margin-top: 2rem; }
+  }
+  @media (max-width: 26rem) {
+    .actions { gap: 1rem; font-size: .9rem; }
+    .button { padding-inline: .95rem; gap: .5rem; }
+  }
+</style>

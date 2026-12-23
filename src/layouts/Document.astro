@@ -1,0 +1,59 @@
+---
+import Layout from './Layout.astro';
+import { contact } from '../site';
+
+interface Props {
+  frontmatter: { title: string; description: string; updated: string };
+  headings: { depth: number; slug: string; text: string }[];
+}
+const { frontmatter: { title, description, updated }, headings } = Astro.props;
+const sections = headings.filter(({ depth }) => depth === 2);
+const date = new Date(updated).toLocaleDateString('en-AU', {
+  dateStyle: 'long', timeZone: 'UTC',
+});
+---
+<Layout title={`${title} | TrustKeep`} description={description}>
+  <article class="wrap">
+    <div class="border-b border-rule pb-8 mb-10">
+      <h1 class="text-4xl sm:text-6xl mb-4">{title}</h1>
+      <p class="text-slate-copy">Last updated <time datetime={updated}>{date}</time></p>
+    </div>
+    <div class="columns">
+      {sections.length > 0 && (
+        <nav aria-labelledby="contents">
+          <h2 id="contents" class="text-lg">On this page</h2>
+          <ul class="mt-4 grid gap-3 text-sm">
+            {sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+          </ul>
+        </nav>
+      )}
+      <div class="prose">
+        <slot />
+        <a href={`mailto:${contact}`}>{contact}</a>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  article { max-width: 66rem; padding-block: clamp(3rem, 6vw, 5rem); }
+  .columns { display: grid; gap: 2.5rem; align-items: start; }
+  nav { padding-left: 1.25rem; border-left: 3px solid var(--color-citrus); }
+  nav a { color: var(--color-slate-copy); }
+  nav a:hover { color: var(--color-ocean); text-decoration: underline; }
+  .prose { max-width: 43rem; font-size: 1.0625rem; line-height: 1.75; overflow-wrap: anywhere; }
+  .prose :global(h2) { margin-block: 2.5rem 1rem; font-size: 1.65rem; scroll-margin-top: 2rem; }
+  .prose :global(p), .prose :global(li) { margin-bottom: 1rem; }
+  .prose :global(ul) { list-style: disc; padding-left: 1.4rem; }
+  .prose :global(a) { color: var(--color-ocean); text-decoration: underline; text-underline-offset: .18em; }
+  @media (min-width: 60rem) {
+    .columns { grid-template-columns: minmax(0, 1fr) 16rem; gap: 4rem; }
+    nav { grid-column: 2; grid-row: 1; position: sticky; top: 2rem; }
+    .prose { grid-column: 1; grid-row: 1; }
+  }
+  @media print {
+    nav, :global(body > header), :global(body > footer) { display: none; }
+    .columns { display: block; }
+    .prose :global(h2) { break-after: avoid; }
+  }
+</style>
